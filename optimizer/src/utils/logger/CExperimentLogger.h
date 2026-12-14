@@ -21,6 +21,8 @@ public:
     static void LogData();
     static void LogResult(const char* result);
     static void LogResult(const char* result, const char* fileName);
+    static void LogSolution(const char* result);
+    static void LogSolution(const char* result, const char* fileName);
     static void LogProgress(const float progress);
     static bool WriteSchedulerToFile(const CScheduler* schedule, const AIndividual& solution);
 

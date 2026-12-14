@@ -19,6 +19,10 @@
 #include <utility>
 #include <vector>
 
+namespace bntgp::gp {
+    thread_local ActiveGPFeatures CurrentGPFeatures{};
+}
+
 namespace
 {
 

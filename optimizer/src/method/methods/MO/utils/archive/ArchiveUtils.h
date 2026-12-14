@@ -15,4 +15,6 @@ namespace ArchiveUtils
                            int runId);
     std::vector<std::vector<float>> ToEvaluation(const std::vector<SMOIndividual *> &archive);
     void LogParetoFront(const std::vector<SMOIndividual *> &archive, int fet);
+    std::vector<std::vector<float>> ToSolutions(const std::vector<SMOIndividual*>& archive);
+    void LogSolutions(const std::vector<SMOIndividual*>& archive, int fet);
 };

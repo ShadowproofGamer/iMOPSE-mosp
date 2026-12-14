@@ -35,6 +35,7 @@
 #include "method/multiOperator/operatorSelectors/CMaxInvCreditByCallsMultiOperator.h"
 #include "method/multiOperator/operatorSelectors/CUCBMultiOperator.h"
 #include "method/multiOperator/operatorSelectors/CUCB2MultiOperator.h"
+#include "method/operators/mutation/mutations/MOSP/CFloatMutation.h"
 
 static const char* const MUTATION = "Mutation";
 
@@ -295,6 +296,19 @@ AMutation *CMutationFactory::Create(SConfigMap *configMap, std::string key, APro
 
         return new CECVRPTWShawClientInsertion(dynamic_cast<CECVRPTW&>(*problem));
     }
+    else if (strcmp(opName, "FloatMutation") == 0)
+    {
+        if (encodingTypes.find(EEncodingType::FLOAT) == encodingTypes.end())
+        {
+            return nullptr;
+        }
+
+        if (vec.size() < 2 || vec.size() > 3) { return nullptr; }
+
+        float mutProb = std::stof(vec[1]);
+        float sigma = (vec.size() == 3) ? std::stof(vec[2]) : 0.15f;
+        return new CFloatMutation(mutProb, sigma);
+    }
 
     return nullptr;
 }
@@ -352,6 +366,7 @@ AMultiOperator<AMutation>* CMutationFactory::CreateMultiMutation(SConfigMap* con
     {
         multiOperator = new CUCB2MultiOperator<AMutation>();
     }
+
 
     if (multiOperator)
     {

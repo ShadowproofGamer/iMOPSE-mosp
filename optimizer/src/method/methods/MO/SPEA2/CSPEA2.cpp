@@ -77,6 +77,12 @@ void CSPEA2::RunOptimization()
     
     ArchiveUtils::CopyToArchiveWithFiltering(m_NextPopulation, m_Archive);
     LogParetoFront(m_Archive);
+    LogSolutions(m_Archive);
+//    for (SMOIndividual* ind : m_Archive)
+//    {
+//        m_Problem->LogSolution(reinterpret_cast<AIndividual &>(ind));
+//    }
+
 }
 
 void CSPEA2::EvolveToNextGeneration()
@@ -338,3 +344,5 @@ std::size_t CSPEA2::Spea2TournamentSelection(const std::vector<SMOIndividual*>& 
 
     return bestIdx;
 }
+
+

@@ -16,4 +16,10 @@ protected:
         CCSV<float>::ToCSV(oss, ArchiveUtils::ToEvaluation(archive));
         CExperimentLogger::LogResult(oss.str().c_str());
     }
+    void LogSolutions(const std::vector<SMOIndividual*>& archive)
+    {
+        std::ostringstream oss;
+        CCSV<float>::ToCSV(oss, ArchiveUtils::ToSolutions(archive));
+        CExperimentLogger::LogSolution(oss.str().c_str());
+    }
 };

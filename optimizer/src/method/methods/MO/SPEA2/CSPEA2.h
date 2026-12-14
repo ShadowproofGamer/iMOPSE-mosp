@@ -67,4 +67,5 @@ private:
     std::size_t Spea2TournamentSelection(const std::vector<SMOIndividual *> &population);
     void UpdateFineGrainedFitness(std::vector<SMOIndividual *> &individuals, const std::vector<TNeighborhood> &neighborhood);
     void UpdateRawFitness(std::vector<SMOIndividual *> &individuals);
+
 };

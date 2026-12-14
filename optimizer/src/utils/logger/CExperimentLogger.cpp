@@ -93,6 +93,21 @@ void CExperimentLogger::LogResult(const char* result, const char* fileName)
     outFile.close();
 }
 
+void CExperimentLogger::LogSolution(const char* result)
+{
+    LogResult(result, "solutions.csv");
+}
+
+void CExperimentLogger::LogSolution(const char* result, const char* fileName)
+{
+    std::ofstream outFile;
+    std::filesystem::path runDirPath = std::filesystem::path(m_OutputDataPathPrefix) / fileName;
+    OpenFileForWriting(runDirPath.string().c_str(), outFile);
+
+    outFile << result;
+    outFile.close();
+}
+
 void CExperimentLogger::LogProgress(const float progress)
 {
     if (m_LastProgressLogged != (int)(progress * 100)) {
@@ -305,3 +320,5 @@ void CExperimentLogger::ResetGPHHHeaderFlags()
     m_GPHHHeaderLogged = false;
     m_GPHHIndividualHeaderLogged = false;
 }
+
+//void CExperimentLogger::LogMOSPResult(const AIndividual )

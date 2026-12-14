@@ -149,3 +149,45 @@ void ArchiveUtils::LogParetoFront(const std::vector<SMOIndividual*>& archive, in
     fileName += std::string(".csv");
     CExperimentLogger::LogResult(oss.str().c_str(), fileName.c_str());
 }
+
+//TODO only works for floats
+std::vector<std::vector<float>> ArchiveUtils::ToSolutions(const std::vector<SMOIndividual*>& archive)
+{
+    std::vector<std::vector<float>> evalValues;
+    evalValues.reserve(evalValues.size() + archive.size());
+        for (const SMOIndividual* ind: archive)
+        {
+            evalValues.emplace_back(ind->m_Genotype.m_FloatGenotype);
+        }
+    return evalValues;
+}
+//std::vector<std::vector<int>> ArchiveUtils::ToSolutions(const std::vector<SMOIndividual*>& archive)
+//{
+//    std::vector<std::vector<int>> evalValues;
+//    evalValues.reserve(evalValues.size() + archive.size());
+//    for (const SMOIndividual* ind: archive)
+//    {
+//        evalValues.emplace_back(ind->m_Genotype.m_IntGenotype);
+//    }
+//    return evalValues;
+//}
+//std::vector<std::vector<bool>> ArchiveUtils::ToSolutions(const std::vector<SMOIndividual*>& archive)
+//{
+//    std::vector<std::vector<bool>> evalValues;
+//    evalValues.reserve(evalValues.size() + archive.size());
+//    for (const SMOIndividual* ind: archive)
+//    {
+//        evalValues.emplace_back(ind->m_Genotype.m_BoolGenotype);
+//    }
+//    return evalValues;
+//}
+
+void ArchiveUtils::LogSolutions(const std::vector<SMOIndividual*>& archive, int fet)
+{
+    std::ostringstream oss;
+    CCSV<float>::ToCSV(oss, ArchiveUtils::ToSolutions(archive));
+    std::string fileName = "solutions_";
+    fileName += std::to_string(fet);
+    fileName += std::string(".csv");
+    CExperimentLogger::LogResult(oss.str().c_str(), fileName.c_str());
+}
